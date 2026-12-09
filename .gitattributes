@@ -1,0 +1,2 @@
+# Git for Windows checks out CRLF by default, which breaks shell scripts in the container.
+*.sh text eol=lf

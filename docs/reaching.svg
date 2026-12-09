@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 204" width="900" height="204" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Reaching the server: local git clients use localhost:8248, containers use host.docker.internal:8248, and VMs use host.lima.internal:8248</title>
+  <style>
+    .card   { fill: #ffffff; stroke: #d0d7de; }
+    .box    { fill: #f6f8fa; }
+    .iconbg { fill: #ffffff; }
+    .text   { fill: #1f2328; }
+    .muted  { fill: #57606a; }
+    .arrow  { stroke: #57606a; }
+    .head   { fill: #57606a; }
+    .client { stroke: #0969da; }
+    .client-fill { fill: #0969da; }
+    .server { stroke: #8250df; }
+    .server-fill { fill: #8250df; }
+    .mono   { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    @media (prefers-color-scheme: dark) {
+      .card   { fill: #0d1117; stroke: #30363d; }
+      .box    { fill: #161b22; }
+      .iconbg { fill: #0d1117; }
+      .text   { fill: #e6edf3; }
+      .muted  { fill: #9198a1; }
+      .arrow  { stroke: #9198a1; }
+      .head   { fill: #9198a1; }
+      .client { stroke: #4493f8; }
+      .client-fill { fill: #4493f8; }
+      .server { stroke: #ab7df8; }
+      .server-fill { fill: #ab7df8; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path class="head" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <!-- background card -->
+  <rect class="card" x="1" y="1" width="898" height="202" rx="14"/>
+
+  <!-- git clients -->
+  <rect class="box client" x="30" y="67" width="260" height="70" rx="10" stroke-width="2"/>
+  <rect class="iconbg client" x="42" y="86" width="40" height="32" rx="4" stroke-width="2"/>
+  <line class="client" x1="42" y1="94" x2="82" y2="94" stroke-width="1.5"/>
+  <text class="mono client-fill" x="48" y="113" font-size="13" font-weight="700">&gt;_</text>
+  <text class="text" x="96" y="97" font-size="16" font-weight="600">Git clients</text>
+  <text class="muted mono" x="96" y="119" font-size="12">localhost:8248</text>
+
+  <!-- arrow: git clients -> server -->
+  <line class="arrow" x1="293" y1="102" x2="352" y2="102" stroke-width="2" marker-end="url(#arrow-end)"/>
+
+  <!-- server -->
+  <rect class="box server" x="355" y="27" width="190" height="150" rx="12" stroke-width="2"/>
+  <rect class="iconbg server" x="415" y="47" width="70" height="24" rx="5" stroke-width="2.5"/>
+  <rect class="iconbg server" x="415" y="77" width="70" height="24" rx="5" stroke-width="2.5"/>
+  <circle class="server-fill" cx="427" cy="59" r="3"/>
+  <circle class="server-fill" cx="427" cy="89" r="3"/>
+  <line class="server" x1="440" y1="59" x2="474" y2="59" stroke-width="2" stroke-linecap="round"/>
+  <line class="server" x1="440" y1="89" x2="474" y2="89" stroke-width="2" stroke-linecap="round"/>
+  <text class="text" x="450" y="133" text-anchor="middle" font-size="18" font-weight="600">repocapsule</text>
+  <text class="muted" x="450" y="155" text-anchor="middle" font-size="13">port 8248</text>
+
+  <!-- arrows: containers, VMs -> server -->
+  <line class="arrow" x1="607" y1="59" x2="548" y2="73" stroke-width="2" marker-end="url(#arrow-end)"/>
+  <line class="arrow" x1="607" y1="145" x2="548" y2="131" stroke-width="2" marker-end="url(#arrow-end)"/>
+
+  <!-- containers -->
+  <rect class="box client" x="610" y="24" width="260" height="70" rx="10" stroke-width="2"/>
+  <path class="iconbg client" d="M642 41 L660 50 L660 68 L642 77 L624 68 L624 50 Z" stroke-width="2" stroke-linejoin="round"/>
+  <path class="client" d="M624 50 L642 59 L660 50 M642 59 L642 77" fill="none" stroke-width="2" stroke-linejoin="round"/>
+  <text class="text" x="676" y="54" font-size="16" font-weight="600">Containers</text>
+  <text class="muted mono" x="676" y="76" font-size="12">host.docker.internal:8248</text>
+
+  <!-- VMs -->
+  <rect class="box client" x="610" y="110" width="260" height="70" rx="10" stroke-width="2"/>
+  <rect class="iconbg client" x="622" y="126" width="40" height="28" rx="3" stroke-width="2"/>
+  <rect class="client" x="630" y="132" width="24" height="16" rx="2" fill="none" stroke-width="1.5"/>
+  <line class="client" x1="642" y1="154" x2="642" y2="161" stroke-width="2"/>
+  <line class="client" x1="632" y1="162" x2="652" y2="162" stroke-width="2" stroke-linecap="round"/>
+  <text class="text" x="676" y="140" font-size="16" font-weight="600">VMs</text>
+  <text class="muted mono" x="676" y="162" font-size="12">host.lima.internal:8248</text>
+</svg>

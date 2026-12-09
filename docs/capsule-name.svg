@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 150" width="900" height="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Parts of a capsule name: work/my-app is the repo path, 20261030T101500Z the push time in UTC, alice-laptop the username of the push, 1a2b3c4d the id (first 8 hex digits of the file's SHA-256 checksum), and bundle.gpg a git bundle encrypted with gpg</title>
+  <style>
+    .card   { fill: #ffffff; stroke: #d0d7de; }
+    .text   { fill: #1f2328; }
+    .muted  { fill: #57606a; }
+    .mono   { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .path   { fill: #0969da; stroke: #0969da; }
+    .time   { fill: #1a7f37; stroke: #1a7f37; }
+    .user   { fill: #8250df; stroke: #8250df; }
+    .id     { fill: #bc4c00; stroke: #bc4c00; }
+    .format { fill: #57606a; stroke: #57606a; }
+    text    { stroke: none; }
+    .seg    { fill-opacity: 0.1; stroke-width: 1.5; }
+    .link   { stroke-width: 1.5; }
+    @media (prefers-color-scheme: dark) {
+      .card   { fill: #0d1117; stroke: #30363d; }
+      .text   { fill: #e6edf3; }
+      .muted  { fill: #9198a1; }
+      .path   { fill: #4493f8; stroke: #4493f8; }
+      .time   { fill: #3fb950; stroke: #3fb950; }
+      .user   { fill: #ab7df8; stroke: #ab7df8; }
+      .id     { fill: #db6d28; stroke: #db6d28; }
+      .format { fill: #9198a1; stroke: #9198a1; }
+      .seg    { fill-opacity: 0.15; }
+    }
+  </style>
+
+  <!-- background card -->
+  <rect class="card" x="1" y="1" width="898" height="148" rx="14"/>
+
+  <!-- segment highlights -->
+  <rect class="seg path"   x="46"  y="20" width="144" height="34" rx="5"/>
+  <rect class="seg time"   x="206" y="20" width="204" height="34" rx="5"/>
+  <rect class="seg user"   x="426" y="20" width="156" height="34" rx="5"/>
+  <rect class="seg id"     x="598" y="20" width="108" height="34" rx="5"/>
+  <rect class="seg format" x="722" y="20" width="132" height="34" rx="5"/>
+
+  <!-- the name, one text per segment so each fills its highlight whatever the monospace font -->
+  <g class="mono" font-size="18" font-weight="600">
+    <text class="path"   x="52"  y="44" textLength="132" lengthAdjust="spacing">work/my-app</text>
+    <text class="muted"  x="198" y="44" text-anchor="middle">.</text>
+    <text class="time"   x="212" y="44" textLength="192" lengthAdjust="spacing">20261030T101500Z</text>
+    <text class="muted"  x="418" y="44" text-anchor="middle">.</text>
+    <text class="user"   x="432" y="44" textLength="144" lengthAdjust="spacing">alice-laptop</text>
+    <text class="muted"  x="590" y="44" text-anchor="middle">.</text>
+    <text class="id"     x="604" y="44" textLength="96"  lengthAdjust="spacing">1a2b3c4d</text>
+    <text class="muted"  x="714" y="44" text-anchor="middle">.</text>
+    <text class="format" x="728" y="44" textLength="120" lengthAdjust="spacing">bundle.gpg</text>
+  </g>
+
+  <!-- labels, each wrapped to the width of its segment -->
+  <line class="link path"   x1="118" y1="54" x2="118" y2="72"/>
+  <text class="text" x="118" y="92" text-anchor="middle" font-size="15" font-weight="600">repo path</text>
+  <text class="muted mono" x="118" y="110" text-anchor="middle" font-size="12">/work/my-app.git</text>
+
+  <line class="link time"   x1="308" y1="54" x2="308" y2="72"/>
+  <text class="text" x="308" y="92" text-anchor="middle" font-size="15" font-weight="600">push time (UTC)</text>
+  <text class="muted mono" x="308" y="110" text-anchor="middle" font-size="12">2026-10-30 10:15:00</text>
+
+  <line class="link user"   x1="504" y1="54" x2="504" y2="72"/>
+  <text class="text" x="504" y="92" text-anchor="middle" font-size="15" font-weight="600">username</text>
+  <text class="muted" x="504" y="110" text-anchor="middle" font-size="12">that the push</text>
+  <text class="muted" x="504" y="126" text-anchor="middle" font-size="12">authenticated with</text>
+
+  <line class="link id"     x1="652" y1="54" x2="652" y2="72"/>
+  <text class="text" x="652" y="92" text-anchor="middle" font-size="15" font-weight="600">id</text>
+  <text class="muted" x="652" y="110" text-anchor="middle" font-size="12">first 8 hex digits</text>
+  <text class="muted" x="652" y="126" text-anchor="middle" font-size="12">of the file's SHA-256</text>
+
+  <line class="link format" x1="788" y1="54" x2="788" y2="72"/>
+  <text class="text" x="788" y="92" text-anchor="middle" font-size="15" font-weight="600">file format</text>
+  <text class="muted" x="788" y="110" text-anchor="middle" font-size="12">git bundle,</text>
+  <text class="muted" x="788" y="126" text-anchor="middle" font-size="12">encrypted by gpg</text>
+</svg>

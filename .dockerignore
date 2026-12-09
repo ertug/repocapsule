@@ -1,0 +1,9 @@
+# Send only what the Dockerfile copies, so that the build context leaves out .venv, caches,
+# tests and docs. A COPY of anything not listed here fails the build, so add it here too.
+*
+!LICENSE
+!entrypoint.sh
+!gunicorn.conf.py
+!requirements.txt
+!requirements-dev.txt
+!repocapsule/*.py

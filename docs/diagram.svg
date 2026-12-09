@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" height="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>repocapsule with cloud storage: git clients talk HTTP to the server, which stores each repo as an encrypted capsule file in a cloud folder</title>
+  <style>
+    .card   { fill: #ffffff; stroke: #d0d7de; }
+    .box    { fill: #f6f8fa; }
+    .iconbg { fill: #ffffff; }
+    .text   { fill: #1f2328; }
+    .muted  { fill: #57606a; }
+    .arrow  { stroke: #57606a; }
+    .head   { fill: #57606a; }
+    .client { stroke: #0969da; }
+    .client-fill { fill: #0969da; }
+    .server { stroke: #8250df; }
+    .server-fill { fill: #8250df; }
+    .folder { stroke: #0969da; }
+    .folder-fill { fill: #0969da; }
+    .mono   { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    @media (prefers-color-scheme: dark) {
+      .card   { fill: #0d1117; stroke: #30363d; }
+      .box    { fill: #161b22; }
+      .iconbg { fill: #0d1117; }
+      .text   { fill: #e6edf3; }
+      .muted  { fill: #9198a1; }
+      .arrow  { stroke: #9198a1; }
+      .head   { fill: #9198a1; }
+      .client { stroke: #4493f8; }
+      .client-fill { fill: #4493f8; }
+      .server { stroke: #ab7df8; }
+      .server-fill { fill: #ab7df8; }
+      .folder { stroke: #4493f8; }
+      .folder-fill { fill: #4493f8; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path class="head" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+    <marker id="arrow-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path class="head" d="M10 0 L0 5 L10 10 z"/>
+    </marker>
+  </defs>
+
+  <!-- background card -->
+  <rect class="card" x="1" y="1" width="898" height="248" rx="14"/>
+
+  <!-- Git clients -->
+  <rect class="box client" x="30" y="35" width="200" height="180" rx="12" stroke-width="2"/>
+  <rect class="iconbg client" x="95" y="62" width="70" height="52" rx="6" stroke-width="2.5"/>
+  <line class="client" x1="95" y1="74" x2="165" y2="74" stroke-width="2"/>
+  <text class="mono client-fill" x="104" y="101" font-size="18" font-weight="700">&gt;_</text>
+  <text class="text" x="130" y="152" text-anchor="middle" font-size="18" font-weight="600">Git clients</text>
+  <text class="muted" x="130" y="176" text-anchor="middle" font-size="13">CLI, GUIs, editors,</text>
+  <text class="muted" x="130" y="194" text-anchor="middle" font-size="13">AI coding agents</text>
+
+  <!-- arrow: clients <-> server -->
+  <line class="arrow" x1="240" y1="125" x2="350" y2="125" stroke-width="2" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <text class="text" x="295" y="112" text-anchor="middle" font-size="13" font-weight="600">HTTP</text>
+  <text class="muted" x="295" y="146" text-anchor="middle" font-size="12">push, clone, fetch</text>
+  <text class="muted" x="295" y="162" text-anchor="middle" font-size="12">with password</text>
+
+  <!-- Server -->
+  <rect class="box server" x="360" y="35" width="180" height="180" rx="12" stroke-width="2"/>
+  <rect class="iconbg server" x="415" y="60" width="70" height="24" rx="5" stroke-width="2.5"/>
+  <rect class="iconbg server" x="415" y="90" width="70" height="24" rx="5" stroke-width="2.5"/>
+  <circle class="server-fill" cx="427" cy="72" r="3"/>
+  <circle class="server-fill" cx="427" cy="102" r="3"/>
+  <line class="server" x1="440" y1="72" x2="474" y2="72" stroke-width="2" stroke-linecap="round"/>
+  <line class="server" x1="440" y1="102" x2="474" y2="102" stroke-width="2" stroke-linecap="round"/>
+  <text class="text" x="450" y="152" text-anchor="middle" font-size="18" font-weight="600">repocapsule</text>
+  <text class="muted" x="450" y="176" text-anchor="middle" font-size="13">container on</text>
+  <text class="muted" x="450" y="194" text-anchor="middle" font-size="13">localhost:8248</text>
+
+  <!-- arrow: server <-> folder -->
+  <line class="arrow" x1="550" y1="125" x2="660" y2="125" stroke-width="2" marker-start="url(#arrow-start)" marker-end="url(#arrow-end)"/>
+  <text class="text" x="605" y="112" text-anchor="middle" font-size="13" font-weight="600">encrypted</text>
+  <text class="muted" x="605" y="146" text-anchor="middle" font-size="12">one file per repo</text>
+
+  <!-- cloud folder -->
+  <rect class="box folder" x="670" y="35" width="200" height="180" rx="12" stroke-width="2"/>
+  <path class="iconbg folder" d="M735 62 h22 l7 8 h41 v44 h-70 z" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- lock -->
+  <path class="folder" d="M763 90 v-5 a7 7 0 0 1 14 0 v5" fill="none" stroke-width="2.5"/>
+  <rect class="folder-fill" x="759" y="90" width="22" height="16" rx="3"/>
+  <text class="text" x="770" y="152" text-anchor="middle" font-size="18" font-weight="600">Cloud folder</text>
+  <text class="muted mono" x="770" y="176" text-anchor="middle" font-size="11.5">my-app.&lt;time&gt;.bundle.gpg</text>
+  <text class="muted mono" x="770" y="194" text-anchor="middle" font-size="11.5">notes.&lt;time&gt;.bundle.gpg</text>
+</svg>

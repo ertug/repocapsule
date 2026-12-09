@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" width="900" height="280" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>How a conflict happens and is resolved: one capsule is synced to every machine; alice-laptop and bob-desktop each push before their storage syncs, leaving two capsules, so pulls and pushes are blocked; a new repo fetches each capsule read-only, merges, and pushes to the URL listing both ids, which replaces both with a single capsule</title>
+  <style>
+    .card     { fill: #ffffff; stroke: #d0d7de; }
+    .box      { fill: #f6f8fa; stroke: #d0d7de; }
+    .text     { fill: #1f2328; }
+    .muted    { fill: #57606a; }
+    .mono     { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .arrow    { stroke: #57606a; }
+    .head     { fill: #57606a; }
+    .old      { stroke: #57606a; }
+    .old-t    { fill: #57606a; }
+    .alice    { stroke: #0969da; }
+    .alice-t  { fill: #0969da; }
+    .bob      { stroke: #8250df; }
+    .bob-t    { fill: #8250df; }
+    .done     { stroke: #1a7f37; }
+    .done-t   { fill: #1a7f37; }
+    .bad      { stroke: #cf222e; }
+    .bad-t    { fill: #cf222e; }
+    .badge    { fill: #ffebe9; stroke: #cf222e; }
+    .capsule  { fill: #ffffff; stroke-width: 2; }
+    @media (prefers-color-scheme: dark) {
+      .card     { fill: #0d1117; stroke: #30363d; }
+      .box      { fill: #161b22; stroke: #30363d; }
+      .text     { fill: #e6edf3; }
+      .muted    { fill: #9198a1; }
+      .arrow    { stroke: #9198a1; }
+      .head     { fill: #9198a1; }
+      .old      { stroke: #9198a1; }
+      .old-t    { fill: #9198a1; }
+      .alice    { stroke: #4493f8; }
+      .alice-t  { fill: #4493f8; }
+      .bob      { stroke: #ab7df8; }
+      .bob-t    { fill: #ab7df8; }
+      .done     { stroke: #3fb950; }
+      .done-t   { fill: #3fb950; }
+      .bad      { stroke: #f85149; }
+      .bad-t    { fill: #f85149; }
+      .badge    { fill: #25171c; stroke: #f85149; }
+      .capsule  { fill: #0d1117; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path class="head" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <!-- background card -->
+  <rect class="card" x="1" y="1" width="898" height="278" rx="14"/>
+
+  <!-- 1. one capsule, synced to every machine -->
+  <rect class="capsule old" x="36" y="108" width="120" height="44" rx="22"/>
+  <text class="mono old-t" x="96" y="135" text-anchor="middle" font-size="15" font-weight="700">0f9e8d7c</text>
+
+  <!-- fork: each machine pushes on top of it -->
+  <path class="arrow" d="M156 130 C 192 130, 190 90, 224 90" fill="none" stroke-width="2" marker-end="url(#arrow-end)"/>
+  <path class="arrow" d="M156 130 C 192 130, 190 170, 224 170" fill="none" stroke-width="2" marker-end="url(#arrow-end)"/>
+
+  <!-- 2. two capsules once synced -->
+  <rect class="bad" x="214" y="46" width="154" height="168" rx="12" fill="none" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect class="badge" x="223" y="36" width="136" height="22" rx="11" stroke-width="1.5"/>
+  <text class="bad-t" x="291" y="51.5" text-anchor="middle" font-size="12" font-weight="600">pull &amp; push blocked</text>
+
+  <rect class="capsule alice" x="226" y="68" width="130" height="44" rx="22"/>
+  <text class="mono alice-t" x="291" y="88" text-anchor="middle" font-size="15" font-weight="700">1a2b3c4d</text>
+  <text class="muted" x="291" y="104" text-anchor="middle" font-size="11">alice-laptop</text>
+
+  <rect class="capsule bob" x="226" y="148" width="130" height="44" rx="22"/>
+  <text class="mono bob-t" x="291" y="168" text-anchor="middle" font-size="15" font-weight="700">5e6f7a8b</text>
+  <text class="muted" x="291" y="184" text-anchor="middle" font-size="11">bob-desktop</text>
+
+  <!-- join: both are fetched into a new repo -->
+  <path class="arrow" d="M356 90 C 388 90, 386 130, 414 130" fill="none" stroke-width="2" marker-end="url(#arrow-end)"/>
+  <path class="arrow" d="M356 170 C 388 170, 386 130, 414 130" fill="none" stroke-width="2" marker-end="url(#arrow-end)"/>
+
+  <!-- 3. merge in a new repo -->
+  <rect class="box" x="416" y="72" width="260" height="116" rx="12" stroke-width="1.5"/>
+  <g font-size="12">
+    <text class="muted" x="546" y="97" text-anchor="middle">fetch each capsule read-only</text>
+    <text class="mono text" x="546" y="115" text-anchor="middle" font-size="11.5">my-app@<tspan class="alice-t" font-weight="700">1a2b3c4d</tspan>.git</text>
+    <text class="mono text" x="546" y="131" text-anchor="middle" font-size="11.5">my-app@<tspan class="bob-t" font-weight="700">5e6f7a8b</tspan>.git</text>
+    <text class="muted" x="546" y="157" text-anchor="middle">merge, then push to</text>
+    <text class="mono text" x="546" y="175" text-anchor="middle" font-size="11.5">my-app@<tspan class="alice-t" font-weight="700">1a2b3c4d</tspan>+<tspan class="bob-t" font-weight="700">5e6f7a8b</tspan>.git</text>
+  </g>
+
+  <!-- the push replaces both capsules with one -->
+  <line class="arrow" x1="676" y1="130" x2="738" y2="130" stroke-width="2" marker-end="url(#arrow-end)"/>
+
+  <!-- 4. one capsule again -->
+  <rect class="capsule done" x="744" y="108" width="120" height="44" rx="22"/>
+  <text class="mono done-t" x="804" y="135" text-anchor="middle" font-size="15" font-weight="700">c3d4e5f6</text>
+
+  <!-- captions -->
+  <g text-anchor="middle">
+    <text class="text" x="96"  y="242" font-size="14" font-weight="600">1. Synced</text>
+    <text class="muted" x="96"  y="260" font-size="12">one capsule everywhere</text>
+
+    <text class="text" x="291" y="242" font-size="14" font-weight="600">2. Conflict</text>
+    <text class="muted" x="291" y="260" font-size="12">two pushes before syncing</text>
+
+    <text class="text" x="546" y="242" font-size="14" font-weight="600">3. Resolve</text>
+    <text class="muted" x="546" y="260" font-size="12">merge both in a new repo</text>
+
+    <text class="text" x="804" y="242" font-size="14" font-weight="600">4. Resolved</text>
+    <text class="muted" x="804" y="260" font-size="12">one capsule again</text>
+  </g>
+</svg>

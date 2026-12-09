@@ -1,0 +1,32 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+# A run writes ~500MB of temp files; keeping only failed tests' lets runs repeat on a small /tmp.
+tmp_path_retention_policy = "failed"
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+extraPaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = [".", "tests"]
+
+[tool.ruff.lint]
+# Lint only: the code's hand-wrapped call arguments aren't `ruff format` style.
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # import order
+    "B",        # bugbear: likely bugs
+    "C4",       # comprehensions
+    "SIM",      # simplifications
+    "UP",       # idioms older than target-version
+    "PLW1510",  # subprocess.run without an explicit check=
+    "RUF",
+]
+
+[tool.ruff.lint.flake8-comprehensions]
+allow-dict-calls-with-keyword-arguments = true
