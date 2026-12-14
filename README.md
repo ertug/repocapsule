@@ -14,7 +14,7 @@ Use it for personal projects, notes, dotfiles, and sensitive documents: any numb
 
 ## Why repocapsule?
 
-- **Safe to sync.** Git's many small files and lock files can get corrupted in cloud storage. Here each repo is a single immutable file, which syncs reliably. Git's maintainer [suggests the same](#capsule-files) for syncing a repo. See [How it works](#how-it-works).
+- **Safe to sync.** Git's many small files and lock files [can get corrupted](https://karamatli.com/posts/git-repository-in-dropbox-corruption/) in cloud storage. Here each repo is a single immutable file, which syncs reliably. Git's maintainer [suggests the same](#capsule-files) for syncing a repo. See [How it works](#how-it-works).
 - **End-to-end encrypted.** Your repos stay private wherever their capsules go, and can't be altered undetected. See [Encryption and integrity](#encryption-and-integrity).
 - **Offline-first.** All your repos are always with you. The server runs on your own machine, so clone, pull, and push need no connection. Nothing to remember once you're back online: your cloud storage uploads your pushes and syncs them to any other machines.
 - **Standard git clients.** It speaks git's native HTTP protocol, so all git clients just work with nothing to install: the CLI, desktop apps, editors, and more.
@@ -227,7 +227,7 @@ The server is a small Python WSGI app, served by gunicorn in a container. It pas
 
 ### Capsule files
 
-Git's many small files and lock files [can get corrupted](https://github.com/anishathalye/git-remote-dropbox#faq) in cloud storage. A single file that is only ever replaced, never modified, syncs reliably. **Git's maintainer (Junio Hamano)** suggests the same [on git's mailing list](https://lore.kernel.org/git/xmqqczdvaegs.fsf@gitster.g/) for syncing a repo through Dropbox: a bundle instead of the repo itself.
+Git's many small files and lock files can get corrupted in cloud storage: sync apps copy them one at a time and out of order, so refs point to missing objects, deleted lock files come back, and commits drop off branches (see [Why git repositories in Dropbox get corrupted](https://karamatli.com/posts/git-repository-in-dropbox-corruption/)). A single file that is only ever replaced, never modified, syncs reliably. **Git's maintainer (Junio Hamano)** suggests the same [on git's mailing list](https://lore.kernel.org/git/xmqqczdvaegs.fsf@gitster.g/) for syncing a repo through Dropbox: a bundle instead of the repo itself.
 
 Repos live in your cloud folder, each as a single *capsule*: a [git bundle](https://git-scm.com/docs/git-bundle) encrypted with OpenPGP, named after a fixed pattern. For example, `/work/my-app.git` is stored like `work/my-app.20261030T101500Z.alice-laptop.1a2b3c4d.bundle.gpg`. The name records the time (UTC) of the push that wrote the capsule, the username that push authenticated with (`alice-laptop`), and the capsule's id (the first 8 hex digits of its SHA-256 checksum):
 
