@@ -160,7 +160,7 @@ Open the server's root URL (e.g. <http://localhost:8248/>) in a browser for a pa
 
 **From a container,** such as a sandboxed coding agent, use `host.docker.internal:8248` on Docker Desktop (macOS, Windows). Otherwise, put the containers on a [user-defined network](https://docs.docker.com/engine/network/drivers/bridge/) and use `repocapsule:8248`.
 
-**From a virtual machine,** use `host.lima.internal:8248` in Lima, or `10.0.2.2:8248` with QEMU's user networking or VirtualBox's NAT. On a bridged or host-only network (libvirt, Multipass, Hyper-V, UTM, Parallels), the VM can't reach the host's `127.0.0.1`. Publish the port on the host's address on that network as well, and use that address. For libvirt's default network, add `-p 192.168.122.1:8248:8248` to the `docker run` command from the [quick start](#quick-start).
+**From a virtual machine,** use `host.lima.internal:8248` in Lima, or `10.0.2.2:8248` with QEMU's user networking or VirtualBox's NAT. On a bridged or host-only network (libvirt, Multipass, Hyper-V, UTM, Parallels), the VM can't reach the host's `127.0.0.1`. Publish the port on the host's address on that network as well, and use that address. For libvirt's default network, add `-p 192.168.122.1:8248:8248` to the `docker run` command from the [quick start](#quick-start). For [kvm-sandbox](https://github.com/ertug/kvm-sandbox), add `-p 10.248.0.254:8248:8248` and allow the port in its [private address allowlist](https://karamatli.com/posts/network-isolated-kvm-sandbox-ai-agents/#private-address-allowlist).
 
 ![Local git clients reach the server at localhost:8248, containers at host.docker.internal:8248, and VMs at host.lima.internal:8248](docs/reaching.svg)
 
