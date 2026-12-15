@@ -48,7 +48,7 @@ Use it for personal projects, notes, dotfiles, and sensitive documents: any numb
 The **recommended way** is to run the server using the prebuilt image on [Docker](https://docs.docker.com/get-started/get-docker/).
 
 Alternatively, you can
-- use [Podman](https://podman.io/) in place of `docker`,
+- use [Podman](https://podman.io/) or [container](https://github.com/apple/container) (Apple) in place of `docker`,
 - [build the image yourself](docs/advanced-usage.md#building-the-image-yourself),
 - or [run it without a container](docs/advanced-usage.md#running-without-a-container).
 
