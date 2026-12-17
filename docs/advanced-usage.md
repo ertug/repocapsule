@@ -26,7 +26,7 @@ Clones that pulled the bad push have it in their local branches too. Run `git fe
 
 Share a repo by sharing a folder that holds it, not its capsule: each push replaces the capsule with a new file, which a shared file wouldn't follow. Put in that folder only repos you share with the same people (e.g. push the repo as `/shared/my-app.git` and share `shared/`), and give the repo its own password, since collaborators need to know it.
 
-You and your collaborators each first have git remember one password per repo, as in [Multiple passwords](../README.md#multiple-passwords). Otherwise git sends the password it remembers for other repos without asking: your first push would make it the shared repo's password, and later the shared password and each person's own would keep replacing each other.
+You and your collaborators each first have Git remember one password per repo, as in [Multiple passwords](../README.md#multiple-passwords). Otherwise Git sends the password it remembers for other repos without asking: your first push would make it the shared repo's password, and later the shared password and each person's own would keep replacing each other.
 
 To share a repo you already have, copy it to the new path with a new password, point your clones at it, and then delete the old repo's capsule:
 ```sh
@@ -54,7 +54,7 @@ A conflict loses nothing: each push's commits are in its own capsule, and resolv
 
 ![A conflict and its resolution: one capsule synced everywhere; alice-laptop and bob-desktop each push before syncing, leaving two capsules, so pulls and pushes are blocked; a new repo fetches both read-only, merges, and pushes to the URL listing both ids, leaving one capsule again](conflict.svg)
 
-A repo in conflict can't be cloned or fetched (`409 Conflict`), and pushes to it are rejected. Either way git shows the repo's capsules (see [Conflicts](../README.md#conflicts) for how this happens), each with a URL it is served at read-only:
+A repo in conflict can't be cloned or fetched (`409 Conflict`), and pushes to it are rejected. Either way Git shows the repo's capsules (see [Conflicts](../README.md#conflicts) for how this happens), each with a URL it is served at read-only:
 ```
 remote: ======================================================================
 remote: error: my-app.git has more than one capsule
@@ -82,7 +82,7 @@ git switch <branch> && git merge b/<branch>
 git push http://localhost:8248/my-app@1a2b3c4d+5e6f7a8b.git 'refs/heads/*' 'refs/tags/*' 'refs/notes/*'
 ```
 
-- **The placeholder branch** (`resolving`) is there because git refuses to fetch into the branch that is checked out, even one without commits yet. It disappears with the first `git switch`.
+- **The placeholder branch** (`resolving`) is there because Git refuses to fetch into the branch that is checked out, even one without commits yet. It disappears with the first `git switch`.
 - **The first fetch** creates every branch of `a` as a local branch, along with its tags.
 - **The second fetch** fast-forwards those branches or adds the ones only `b` has, and rejects the ones that diverged, so it exits with an error (mind `set -e` in scripts). It also stores all of `b`'s branches as `b/*`, so the rejected ones can be merged. A branch is also rejected when `b` is merely behind; merging it then reports "Already up to date".
 - **Tags** that differ between the capsules are rejected by the second fetch too ("would clobber existing tag"). To keep `b`'s version of a tag instead, run `git fetch b +refs/tags/<tag>:refs/tags/<tag>`.

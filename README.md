@@ -4,9 +4,9 @@
 [![Version](https://img.shields.io/github/v/tag/ertug/repocapsule?sort=semver)](https://github.com/ertug/repocapsule/tags)
 [![License: GPL v3](https://img.shields.io/github/license/ertug/repocapsule)](LICENSE)
 
-Keeps your **private git repositories** safely synced through the **cloud storage** you already use: Dropbox, Google Drive, iCloud Drive, OneDrive, or any other.
+Keeps your **private Git repositories** safely synced through the **cloud storage** you already use: Dropbox, Google Drive, iCloud Drive, OneDrive, or any other.
 
-repocapsule is a **local git server** that lets you (or your agents) push and pull as usual over HTTP. Under the hood, it stores each repo in your cloud folder as a *capsule*: a **single encrypted file**.
+repocapsule is a **local Git server** that lets you (or your agents) push and pull as usual over HTTP. Under the hood, it stores each repo in your cloud folder as a *capsule*: a **single encrypted file**.
 
 Use it for personal projects, notes, dotfiles, and sensitive documents: any number of small to medium repos, each yours alone or shared with a few collaborators, on one machine or several.
 
@@ -17,9 +17,9 @@ Use it for personal projects, notes, dotfiles, and sensitive documents: any numb
 - **Safe to sync.** Git's many small files and lock files [can get corrupted](https://karamatli.com/posts/git-repository-in-dropbox-corruption/) in cloud storage. Here each repo is a single immutable file, which syncs reliably. Git's maintainer [suggests the same](#capsule-files) for syncing a repo. See [How it works](#how-it-works).
 - **End-to-end encrypted.** Your repos stay private wherever their capsules go, and can't be altered undetected. See [Encryption and integrity](#encryption-and-integrity).
 - **Offline-first.** All your repos are always with you. The server runs on your own machine, so clone, pull, and push need no connection. Nothing to remember once you're back online: your cloud storage uploads your pushes and syncs them to any other machines.
-- **Standard git clients.** It speaks git's native HTTP protocol, so all git clients just work with nothing to install: the CLI, desktop apps, editors, and more.
+- **Standard Git clients.** It speaks Git's native HTTP protocol, so all Git clients just work with nothing to install: the CLI, desktop apps, editors, and more.
 - **Agent-friendly.** Let coding agents give each of your projects a repo with a single `git push`. Sandboxed agents need nothing installed, only a URL and a password. They can reach [only the repos you choose](#agents-and-collaborators), and nothing else in your cloud storage.
-- **No lock-in.** Each capsule is a standard OpenPGP file wrapping a git bundle, so `gpg` and `git` alone can [get your data back](#recovering-a-repo-without-the-server).
+- **No lock-in.** Each capsule is a standard OpenPGP file wrapping a Git bundle, so `gpg` and `git` alone can [get your data back](#recovering-a-repo-without-the-server).
 
 ### Compared to alternatives
 
@@ -28,7 +28,7 @@ Use it for personal projects, notes, dotfiles, and sensitive documents: any numb
 | **No corruption or lost pushes** | ✅ | ✅ | ❌ | ✅ | ❌ |
 | **End-to-end encrypted** | ✅ | ❌ | ❌ | ❌ | ✅ |
 | **Offline-first** | ✅ | ❌ | ✅ | ❌ | ✅ |
-| **Standard git clients** | ✅ | ✅ | ✅ | ❌ | ❌ |
+| **Standard Git clients** | ✅ | ✅ | ✅ | ❌ | ❌ |
 | **No server to run** | ❌ | ✅ | ✅ | ✅ | ✅ |
 | **Suits large repos** | ❌ | ✅ | ✅ | ❌ | ✅ |
 
@@ -36,12 +36,12 @@ Use it for personal projects, notes, dotfiles, and sensitive documents: any numb
 
 ### More features
 
-- **Easy to move in and out.** Push an existing repo to repocapsule to start using it. If a repo grows large or should go public, push it to GitHub or another git host.
+- **Easy to move in and out.** Push an existing repo to repocapsule to start using it. If a repo grows large or should go public, push it to GitHub or another Git host.
 - **Collaborative.** Share a repo with others by [sharing its folder](docs/advanced-usage.md#collaborating-on-a-repo) in your cloud storage. Each collaborator runs a local server.
 - **Secure.** It runs on your machine, isolated in a container by default, not on the internet. Access to each repo is password-protected. The server answers only to local hostnames, which blocks [DNS rebinding](docs/advanced-usage.md#reaching-the-server-by-another-hostname) attacks. Capsules never contain hooks or config, so a repo can't make the server run code of its own.
 - **Self-checking.** Each capsule's name carries its [checksum](#encryption-and-integrity), so the server detects damage such as bit rot, even in repos you aren't using. Every push also verifies its new capsule before deleting the old one.
 - **At a glance.** An [overview page](#viewing-an-overview-of-your-repos) lists every repo with its clone URL and its capsules: their size, push time, who pushed them, and whether their checksums match. It also flags any repo in [conflict](#conflicts).
-- **Simple design.** It reinvents neither git nor encryption: a small Python app manages the capsules, handing each request to git's own HTTP backend and all encryption to GnuPG. The server stores no passwords, since each repo's password both authenticates clients and encrypts its capsule. See [How it works](#how-it-works).
+- **Simple design.** It reinvents neither Git nor encryption: a small Python app manages the capsules, handing each request to Git's own HTTP backend and all encryption to GnuPG. The server stores no passwords, since each repo's password both authenticates clients and encrypts its capsule. See [How it works](#how-it-works).
 
 ## Quick start
 
@@ -73,7 +73,7 @@ Open the overview page at <http://localhost:8248/>: it says *No repositories yet
 
 The first push creates the repo and sets its [password](#passwords). The password is used to encrypt the repo, so it must be at least 24 characters. Generate one (e.g. `openssl rand -hex 32`) and keep a copy somewhere safe. Choose a [username](#usernames) that contains this machine's name (e.g. `alice-laptop`).
 ```sh
-cd my-project             # any git repo
+cd my-project             # any Git repo
 git remote add origin http://localhost:8248/my-project.git
 git push -u origin main   # asks for a username and password
 ```
@@ -82,9 +82,9 @@ The [overview page](#viewing-an-overview-of-your-repos) now lists the new repo.
 
 Once you've put a copy of the password somewhere safe, check it by pasting it from there:
 ```sh
-git -c credential.helper= pull    # ignores any saved password, so git asks again
+git -c credential.helper= pull    # ignores any saved password, so Git asks again
 ```
-It should print `Already up to date.` If git rejects it, see [Fixing a mistyped password](#fixing-a-mistyped-password).
+It should print `Already up to date.` If Git rejects it, see [Fixing a mistyped password](#fixing-a-mistyped-password).
 
 > [!WARNING]
 > If you lose a repo's password, you lose that repo. There is no way to reset or recover a lost password.
@@ -111,14 +111,14 @@ Git asks for a username too. The server doesn't check it, but each push includes
 The first push to a repo sets its password, which must be at least 24 characters. Generate one (e.g. `openssl rand -hex 32`) and paste it rather than typing it. The password is used to encrypt the repo, so keep a copy somewhere safe. If you lose a repo's password, you lose that repo.
 
 #### Remembering passwords
-On macOS and Windows, git remembers the username and password after the first prompt. On Linux, set up a [credential helper](https://git-scm.com/docs/gitcredentials), for example `store`, which keeps them unencrypted in `~/.git-credentials`:
+On macOS and Windows, Git remembers the username and password after the first prompt. On Linux, set up a [credential helper](https://git-scm.com/docs/gitcredentials), for example `store`, which keeps them unencrypted in `~/.git-credentials`:
 ```sh
 git config --global credential.helper store
 ```
-Git remembers one password per host and username. The simplest setup is therefore one password for all your repos, which git asks for once.
+Git remembers one password per host and username. The simplest setup is therefore one password for all your repos, which Git asks for once.
 
 #### Multiple passwords
-You can give some repos a password of their own, such as those an [agent or collaborator](#agents-and-collaborators) works on. For these, have git remember one password per repo. Also set your username once, so git doesn't ask for it with each repo. Git then asks for each repo's password once. Replace `alice-laptop` with your username, and `localhost:8248` if your server uses another address:
+You can give some repos a password of their own, such as those an [agent or collaborator](#agents-and-collaborators) works on. For these, have Git remember one password per repo. Also set your username once, so Git doesn't ask for it with each repo. Git then asks for each repo's password once. Replace `alice-laptop` with your username, and `localhost:8248` if your server uses another address:
 ```sh
 git config --global credential.http://localhost:8248.useHttpPath true
 git config --global credential.http://localhost:8248.username alice-laptop
@@ -130,7 +130,7 @@ http://alice-laptop:<password>@localhost:8248/my-project.git
 ```
 
 #### Fixing a mistyped password
-Nothing asks you to confirm the password, so a mistyped one becomes the repo's password. Git may also [remember it](#remembering-passwords), so the mistake shows only once you need the password again. Check your copy right after the first push, as shown in the [quick start](#2-create-a-repo). If git rejects it, start over while your local repo still has everything. [Delete the repo's capsule](#renaming-deleting-and-backing-up-a-repo) from your repocapsule folder, then make git forget any password it saved and push again:
+Nothing asks you to confirm the password, so a mistyped one becomes the repo's password. Git may also [remember it](#remembering-passwords), so the mistake shows only once you need the password again. Check your copy right after the first push, as shown in the [quick start](#2-create-a-repo). If Git rejects it, start over while your local repo still has everything. [Delete the repo's capsule](#renaming-deleting-and-backing-up-a-repo) from your repocapsule folder, then make Git forget any password it saved and push again:
 ```sh
 printf 'url=http://localhost:8248/my-project.git\n' | git credential reject
 git push -u origin main
@@ -162,7 +162,7 @@ Open the server's root URL (e.g. <http://localhost:8248/>) in a browser for a pa
 
 **From a virtual machine,** use `host.lima.internal:8248` in Lima, or `10.0.2.2:8248` with QEMU's user networking or VirtualBox's NAT. On a bridged or host-only network (libvirt, Multipass, Hyper-V, UTM, Parallels), the VM can't reach the host's `127.0.0.1`. Publish the port on the host's address on that network as well, and use that address. For libvirt's default network, add `-p 192.168.122.1:8248:8248` to the `docker run` command from the [quick start](#quick-start). For [kvm-sandbox](https://github.com/ertug/kvm-sandbox), add `-p 10.248.0.254:8248:8248` and allow the port in its [private address allowlist](https://karamatli.com/posts/network-isolated-kvm-sandbox-ai-agents/#private-address-allowlist).
 
-![Local git clients reach the server at localhost:8248, containers at host.docker.internal:8248, and VMs at host.lima.internal:8248](docs/reaching.svg)
+![Local Git clients reach the server at localhost:8248, containers at host.docker.internal:8248, and VMs at host.lima.internal:8248](docs/reaching.svg)
 
 ### Agents and collaborators
 
@@ -211,7 +211,7 @@ Less common tasks have [a page of their own](docs/advanced-usage.md):
 
 Every push rewrites the whole repo as a new capsule, which your sync app uploads and each of your other machines downloads. The old capsule is usually kept in your cloud storage's trash or version history for a while, which some providers count toward your quota.
 
-The server responds instantly for small repos and stays reasonably fast for medium ones. How long a request takes depends on the repo's total size, how many git objects it holds, and the machine running the server. Most of that time goes to unpacking a capsule, so pushes take longest, as does the first request after a capsule syncs in from another machine. Later requests reuse the copy already unpacked in the cache.
+The server responds instantly for small repos and stays reasonably fast for medium ones. How long a request takes depends on the repo's total size, how many Git objects it holds, and the machine running the server. Most of that time goes to unpacking a capsule, so pushes take longest, as does the first request after a capsule syncs in from another machine. Later requests reuse the copy already unpacked in the cache.
 
 To sync less data and keep requests fast:
 
@@ -221,15 +221,15 @@ To sync less data and keep requests fast:
 
 ## How it works
 
-The server is a small Python WSGI app, served by gunicorn in a container. It passes each git request to `git http-backend` and leaves all encryption to `gpg`. It also serves the [overview of your repos](#viewing-an-overview-of-your-repos) at `/`, the only page that needs no password. The server answers only to local hostnames, so a malicious web page can't read the overview through [DNS rebinding](docs/advanced-usage.md#reaching-the-server-by-another-hostname).
+The server is a small Python WSGI app, served by gunicorn in a container. It passes each Git request to `git http-backend` and leaves all encryption to `gpg`. It also serves the [overview of your repos](#viewing-an-overview-of-your-repos) at `/`, the only page that needs no password. The server answers only to local hostnames, so a malicious web page can't read the overview through [DNS rebinding](docs/advanced-usage.md#reaching-the-server-by-another-hostname).
 
 ![Git clients talk HTTP to the repocapsule server, which stores each repo as one encrypted file in a cloud folder](docs/diagram.svg)
 
 ### Capsule files
 
-Git's many small files and lock files can get corrupted in cloud storage: sync apps copy them separately and can deliver them out of order, leaving refs pointing to missing objects, bringing back deleted lock files, and dropping commits off branches (see [Why git repositories in Dropbox get corrupted](https://karamatli.com/posts/git-repository-in-dropbox-corruption/)). A single file that is only ever replaced, never modified, syncs reliably. **Git's maintainer (Junio Hamano)** suggests the same [on git's mailing list](https://lore.kernel.org/git/xmqqczdvaegs.fsf@gitster.g/) for syncing a repo through Dropbox: a bundle instead of the repo itself.
+Git's many small files and lock files can get corrupted in cloud storage: sync apps copy them separately and can deliver them out of order, leaving refs pointing to missing objects, bringing back deleted lock files, and dropping commits off branches (see [Why Git repositories in Dropbox get corrupted](https://karamatli.com/posts/git-repository-in-dropbox-corruption/)). A single file that is only ever replaced, never modified, syncs reliably. **Git's maintainer (Junio Hamano)** suggests the same [on Git's mailing list](https://lore.kernel.org/git/xmqqczdvaegs.fsf@gitster.g/) for syncing a repo through Dropbox: a bundle instead of the repo itself.
 
-Repos live in your cloud folder, each as a single *capsule*: a [git bundle](https://git-scm.com/docs/git-bundle) encrypted with OpenPGP, named after a fixed pattern. For example, `/work/my-app.git` is stored like `work/my-app.20261030T101500Z.alice-laptop.1a2b3c4d.bundle.gpg`. The name records the time (UTC) of the push that wrote the capsule, the username that push authenticated with (`alice-laptop`), and the capsule's id (the first 8 hex digits of its SHA-256 checksum):
+Repos live in your cloud folder, each as a single *capsule*: a [Git bundle](https://git-scm.com/docs/git-bundle) encrypted with OpenPGP, named after a fixed pattern. For example, `/work/my-app.git` is stored like `work/my-app.20261030T101500Z.alice-laptop.1a2b3c4d.bundle.gpg`. The name records the time (UTC) of the push that wrote the capsule, the username that push authenticated with (`alice-laptop`), and the capsule's id (the first 8 hex digits of its SHA-256 checksum):
 
 ![The capsule name work/my-app.20261030T101500Z.alice-laptop.1a2b3c4d.bundle.gpg split into its parts: repo path, push time (UTC), username, id, and file format](docs/capsule-name.svg)
 
@@ -251,7 +251,7 @@ A capsule doesn't record which branch `HEAD` points to, so clones check out `mai
 
 Capsules are always encrypted with standard OpenPGP using `gpg --symmetric` (AES-256, integrity-protected), so only someone with the password can read them, wherever copies end up: your cloud storage, its version history, every device it syncs to, backups, or a shared folder. Any change to a capsule's contents is detected, since it then fails to decrypt and the request fails with a 503. Repo names and folder structure, capsule sizes, push times, and the usernames that pushed remain visible.
 
-![A capsule's layers: the capsule file wraps OpenPGP encryption, which wraps a git bundle; checking the checksum needs no password, decrypting does](docs/capsule-layers.svg)
+![A capsule's layers: the capsule file wraps OpenPGP encryption, which wraps a Git bundle; checking the checksum needs no password, decrypting does](docs/capsule-layers.svg)
 
 A capsule's [id](#capsule-files) is the first 8 hex digits of its SHA-256 checksum, so [bit rot](https://en.wikipedia.org/wiki/Data_degradation) can be detected without the password. The server checks this:
 
@@ -282,7 +282,7 @@ A conflict is unlikely in most use cases. It happens only when different machine
 
 Pushes are serialized only within a single server; nothing coordinates servers on different machines syncing the same folder. If two servers push to the same repo before either push has synced, both build on the same old capsule. Each writes its own new capsule and deletes the old one, so once synced, the repo has two capsules. Both pushes reported success.
 
-repocapsule detects the conflict rather than resolving it. Cloning or fetching the repo then fails with `409 Conflict`, and pushing to it is rejected. Either way, git shows the clashing capsules.
+repocapsule detects the conflict rather than resolving it. Cloning or fetching the repo then fails with `409 Conflict`, and pushing to it is rejected. Either way, Git shows the clashing capsules.
 
 While cloud storage is still syncing a push, a server may also briefly see two capsules and report a conflict, or none and report the repo as not found (404). Retrying clears either.
 
@@ -294,7 +294,7 @@ See [CONTRIBUTING.md](.github/CONTRIBUTING.md) for running the tests and the lin
 
 ## License
 
-repocapsule keeps your private git repositories safely synced through your cloud storage.\
+repocapsule keeps your private Git repositories safely synced through your cloud storage.\
 Copyright (C) 2026 Ertuğ Karamatlı
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, version 3 of the License.
